@@ -98,17 +98,24 @@ This repository contains my solution to the 100x Data Engineering Assessment, co
 5) Full reproducibility instructions
 
 A) PROJECT STRUCTURE 
-/ data                     → raw JSON + field config
-/ src                      → ETL + schema + requirements
-    - etl.py
-    - schema.sql
-    - requirements.txt
-Dockerfile.initial_db
-Dockerfile.final_db
-docker-compose.initial.yml
-docker-compose.final.yml
-mysql_creds.png
-README.md
+data-engineering-assessment-Sanghmitra-Bhardwaj/
+│
+├── data/
+│   ├── fake_property_data_new.json
+│   ├── Field Config.xlsx
+│
+├── src/
+│   ├── etl.py
+│   ├── schema.sql
+│   ├── requirements.txt
+│
+├── Dockerfile.initial_db
+├── Dockerfile.final_db
+├── docker-compose.initial.yml
+├── docker-compose.final.yml
+├── mysql_creds.png
+└── README.md
+
 
 B) DATABASE DESIGN AND NORMALISATION
 
@@ -135,9 +142,7 @@ Foreign Key → property_id.
 
 Captures rehab cost details such as paint, flooring, HVAC, bathroom, kitchen, and structural flags.
 Foreign Key → property_id.
-
 All foreign keys point back to properties, giving a fully normalized 1-to-many relationship model.
-
 The full schema is included in src/schema.sql.
 
 C) ETL PIPELINE
@@ -147,9 +152,7 @@ Implemented in src/etl.py.
 Extraction-
 
 Reads raw JSON from data/fake_property_data_new.json.
-
 Handles malformed lines and truncated objects.
-
 Invalid or incomplete objects are logged and skipped without interrupting the pipeline.
 
 Transformation-
@@ -157,30 +160,22 @@ Transformation-
 Key cleaning steps:
 
 Numeric fields like "5649 sqft" → 5649.
-
 String normalization and trimming.
-
 Conversion of numeric strings to integers where possible.
-
 Graceful handling of missing, null, or inconsistent values.
-
 A validation step ensures that the number of SQL placeholders matches the number of values to prevent insert failures.
 
 Load-
 
 Inserts one record per property into the properties table.
-
 Inserts nested valuation, HOA, and rehab arrays into their respective tables.
-
 Commits after each property to avoid large transaction rollbacks.
-
 After successful execution, ~10,000 property records and associated child records are loaded into the database.
 
 
 D) HOW TO RUN :
 Step 1: Start MySQL using Docker
 docker-compose -f docker-compose.initial.yml up --build -d
-
 
 Database will be available at:
 
