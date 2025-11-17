@@ -119,6 +119,7 @@ data-engineering-assessment-Sanghmitra-Bhardwaj/
 
 
 B) DATABASE DESIGN AND NORMALISATION:
+
 Based on the raw JSON structure and the field configuration sheet, I normalized the data into four tables:
 
 (1) properties
@@ -147,6 +148,7 @@ The full schema is included in src/schema.sql.
 
 
 C) ETL PIPELINE:
+
 Implemented in src/etl.py.
 
 Extraction-
@@ -174,6 +176,7 @@ After successful execution, ~10,000 property records and associated child record
 
 
 D) HOW TO RUN :
+
 Step 1: Start MySQL using Docker
 docker-compose -f docker-compose.initial.yml up --build -d
 
@@ -206,17 +209,20 @@ SELECT COUNT(*) FROM hoa_entries;
 SELECT COUNT(*) FROM rehab_entries;
 
 E) DEPENDENCIES:
+
 Included in src/requirements.txt:
 mysql-connector-python- for MySQL operations
 
 
 F)ASSUMPTIONS:
+
 Fields missing in the raw JSON are treated as NULL.
 Corrupted JSON objects are skipped and logged.
 Field cleaning is based on the Field Config document.
 The ETL is idempotent when run on a fresh database.
 
 G) FINAL NOTES: 
+
 The repository has been cleaned to remove large log files.
 All database schema & ETL logic is provided inside the src/ folder.
 The solution adheres to the assignment’s reproducibility and normalization requirements.
