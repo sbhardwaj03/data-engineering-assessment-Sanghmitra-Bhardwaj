@@ -98,23 +98,17 @@ This repository contains my solution to the 100x Data Engineering Assessment, co
 5) Full reproducibility instructions
 
 A) PROJECT STRUCTURE 
-data-engineering-assessment-Sanghmitra-Bhardwaj/
-│
-├── data/
-│   ├── fake_property_data_new.json
-│   ├── Field Config.xlsx
-│
-├── src/
-│   ├── etl.py                 # Main ETL script
-│   ├── requirements.txt       # Dependencies
-│   ├── schema.sql             # Normalized schema
-│
-├── Dockerfile.initial_db
-├── Dockerfile.final_db
-├── docker-compose.initial.yml
-├── docker-compose.final.yml
-├── README.md (this file)
-└── mysql_creds.png
+/ data                     → raw JSON + field config
+/ src                      → ETL + schema + requirements
+    - etl.py
+    - schema.sql
+    - requirements.txt
+Dockerfile.initial_db
+Dockerfile.final_db
+docker-compose.initial.yml
+docker-compose.final.yml
+mysql_creds.png
+README.md
 
 B) DATABASE DESIGN AND NORMALISATION
 
@@ -222,12 +216,10 @@ Included in src/requirements.txt:
 
 mysql-connector-python
 pydantic
-json
-
 
 mysql-connector-python → for MySQL operations
 pydantic → for optional data validation
-json5 → for handling slightly malformed JSON cases
+
 
 F)ASSUMPTIONS:
 
