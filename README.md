@@ -97,7 +97,8 @@ This repository contains my solution to the 100x Data Engineering Assessment, co
 
 5) Full reproducibility instructions
 
-A) PROJECT STRUCTURE 
+A) PROJECT STRUCTURE:
+
 data-engineering-assessment-Sanghmitra-Bhardwaj/
 │
 ├── data/
@@ -117,8 +118,7 @@ data-engineering-assessment-Sanghmitra-Bhardwaj/
 └── README.md
 
 
-B) DATABASE DESIGN AND NORMALISATION
-
+B) DATABASE DESIGN AND NORMALISATION:
 Based on the raw JSON structure and the field configuration sheet, I normalized the data into four tables:
 
 (1) properties
@@ -145,8 +145,8 @@ Foreign Key → property_id.
 All foreign keys point back to properties, giving a fully normalized 1-to-many relationship model.
 The full schema is included in src/schema.sql.
 
-C) ETL PIPELINE
 
+C) ETL PIPELINE:
 Implemented in src/etl.py.
 
 Extraction-
@@ -206,32 +206,19 @@ SELECT COUNT(*) FROM hoa_entries;
 SELECT COUNT(*) FROM rehab_entries;
 
 E) DEPENDENCIES:
-
 Included in src/requirements.txt:
-
-mysql-connector-python
-pydantic
-
-mysql-connector-python → for MySQL operations
-pydantic → for optional data validation
+mysql-connector-python- for MySQL operations
 
 
 F)ASSUMPTIONS:
-
 Fields missing in the raw JSON are treated as NULL.
-
 Corrupted JSON objects are skipped and logged.
-
 Field cleaning is based on the Field Config document.
-
 The ETL is idempotent when run on a fresh database.
 
 G) FINAL NOTES: 
-
 The repository has been cleaned to remove large log files.
-
 All database schema & ETL logic is provided inside the src/ folder.
-
 The solution adheres to the assignment’s reproducibility and normalization requirements.
 
 
