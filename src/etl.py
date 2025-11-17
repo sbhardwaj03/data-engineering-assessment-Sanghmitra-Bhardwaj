@@ -1,10 +1,4 @@
 # src/etl.py
-"""
-Robust ETL loader for the assignment.
-- Safe JSON loading (whole file -> fallback brace matcher)
-- Defensive SQL: check placeholder count vs params
-- Logs skipped/failed objects into ./bad_objects.log for inspection
-"""
 
 import json
 import mysql.connector
@@ -108,7 +102,7 @@ def write_bad(obj, reason):
         with BAD_LOG.open("a", encoding="utf-8") as f:
             f.write("----\n")
             f.write("REASON: " + str(reason) + "\n")
-            f.write(json.dumps(obj, default=str)[:1000] + "\n")  # first 1k chars
+            f.write(json.dumps(obj, default=str)[:1000] + "\n")  
     except Exception:
         pass
 
