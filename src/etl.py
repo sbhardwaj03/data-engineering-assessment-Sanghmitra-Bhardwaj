@@ -111,7 +111,7 @@ def main():
         print(" Data file not found:", DATA_FILE)
         return
 
-    print("📥 Loading JSON...")
+    print("Loading JSON...")
     rows = load_json_safely(DATA_FILE)
     print(f"Valid JSON objects loaded: {len(rows)}")
 
