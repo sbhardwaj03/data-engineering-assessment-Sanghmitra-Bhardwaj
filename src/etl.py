@@ -91,7 +91,7 @@ def load_json_safely(path: Path):
                 bad_count += 1
         except Exception:
             bad_count += 1
-    print(f"⚠️ Skipped {bad_count} corrupted objects while extracting.")
+    print(f"Skipped {bad_count} corrupted objects while extracting.")
     return valid
 
 def placeholder_count(sql: str):
@@ -108,15 +108,15 @@ def write_bad(obj, reason):
 
 def main():
     if not DATA_FILE.exists():
-        print("❌ Data file not found:", DATA_FILE)
+        print(" Data file not found:", DATA_FILE)
         return
 
     print("📥 Loading JSON...")
     rows = load_json_safely(DATA_FILE)
-    print(f"✨ Valid JSON objects loaded: {len(rows)}")
+    print(f"Valid JSON objects loaded: {len(rows)}")
 
     if len(rows) == 0:
-        print("❗ No objects to insert. Exiting.")
+        print(" No objects to insert. Exiting.")
         return
 
     # connect to mysql
@@ -130,11 +130,11 @@ def main():
             autocommit=False
         )
     except Exception as e:
-        print("❌ Could not connect to MySQL:", e)
+        print("Could not connect to MySQL:", e)
         return
 
     cur = conn.cursor()
-    print("🔌 Connected to MySQL, starting inserts...")
+    print(" Connected to MySQL, starting inserts...")
 
     # main insert SQL
     properties_sql = """
@@ -303,7 +303,7 @@ def main():
 
     # final commit
     conn.commit()
-    print(f"🎉 Done. Inserted: {inserted}, Failed/skipped: {failed}")
+    print(f" Done. Inserted: {inserted}, Failed/skipped: {failed}")
     cur.close()
     conn.close()
 
